@@ -47,7 +47,7 @@ export default defineConfig({
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
-      testMatch: /.*demo\.spec\.ts/,
+      testMatch: /.*mocking\.spec\.ts/, ///.*demo\.spec\.ts/,
     },
 
     // {
