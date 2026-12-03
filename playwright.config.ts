@@ -14,7 +14,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
-  fullyParallel: true,
+  fullyParallel: false, //true
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -31,7 +31,7 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'retain-on-failure', //'on-first-retry',
-    actionTimeout: 2000,
+    actionTimeout: 3000,
   },
 
   /* Configure projects for major browsers */
@@ -43,13 +43,13 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/user.json' },
       dependencies: ['setup'],
-      testMatch: /.*stepik\.spec\.ts/,
+      testMatch: [/.*stepik\.spec\.ts/, /.*randompop\.spec\.ts/],
     },
 
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
-      testMatch: /.*mocking\.spec\.ts/, ///.*demo\.spec\.ts/,
+      testMatch: [/.*mocking\.spec\.ts/, /.*demo\.spec\.ts/, /.*stepik\.spec\.ts/],
     },
 
     // {

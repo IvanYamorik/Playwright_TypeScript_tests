@@ -1,8 +1,37 @@
 import { test, expect } from '@playwright/test';
 
-test('test', async ({ page }) => {
+test('button Profile visibility', async ({ page }) => {
   await page.goto('https://stepik.org/catalog');
   await expect(page.getByRole('button', { name: 'Профиль' })).toBeVisible();
+});
+
+test('snapshot testing', async ({ page }) => {
+  await page.goto('https://playground.bondaracademy.com/pages/forms/layouts');
+
+  const usingTheGridForm = page.locator('nb-card', { hasText: 'Using the Grid' });
+  await usingTheGridForm.getByRole('radio', { name: 'Option 2' }).check({ force: true });
+
+  await expect(usingTheGridForm).toHaveScreenshot({ maxDiffPixels: 50 });
+});
+
+//
+
+test('has title', async ({ page }) => {
+  await page.goto('https://conduit.bondaracademy.com/');
+  const titleLocator = page.locator('.banner h1');
+
+  //Generic assertion
+  const text = await titleLocator.textContent();
+  expect(text).toEqual('conduit');
+
+  //Locator assertion
+  await expect(titleLocator).toHaveText('conduit');
+
+  const listOfArticles = page.locator('app-article-list');
+  // const allText = await listOfArticles.textContent();
+  // expect(allText).toContain('Bondar Academy');
+
+  await expect(listOfArticles).toContainText('Bondar Academy');
 });
 
 test('Simple Get Request', async ({ request }) => {
