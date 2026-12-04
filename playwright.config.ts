@@ -43,7 +43,7 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/user.json' },
       dependencies: ['setup'],
-      testMatch: [/.*stepik\.spec\.ts/, /.*randompop\.spec\.ts/],
+      testMatch: [/.*stepik\.spec\.ts/, /.*randompop\.spec\.ts/, /.*excel\.spec\.ts/],
     },
 
     {
