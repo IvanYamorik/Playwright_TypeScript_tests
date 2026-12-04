@@ -47,6 +47,7 @@ test('Simple PUT Request', async ({ request }) => {
     headers: {
       Cookie:
         '_ym_uid=1775663829792909309; _ym_d=1793952345; csrftoken=uObDkl9qUIGo33BJtOR4JV3tevvdlwzYMav2tRmrOLhlMG12kOASlq1w4N9zGvPC; sessionid=cx447dqt67t1d61uu9np34q7nu6jug6b; _ym_isad=2; mdd=0',
+      Referer: 'https://stepik.org/',
     },
     data: {
       profile: {
