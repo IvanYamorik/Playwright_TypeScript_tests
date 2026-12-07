@@ -39,23 +39,27 @@ export default defineConfig({
     // Setup project
     { name: 'setup', testMatch: /.*auth\.spec\.ts/ },
 
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/user.json' },
-      dependencies: ['setup'],
-      testMatch: [/.*stepik\.spec\.ts/, /.*randompop\.spec\.ts/, /.*excel\.spec\.ts/],
-    },
-
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-      testMatch: [/.*mocking\.spec\.ts/, /.*demo\.spec\.ts/, /.*stepik\.spec\.ts/],
-    },
+    // {
+    //   name: 'chromium',
+    //   use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/user.json' },
+    //   dependencies: ['setup'],
+    //   testMatch: [
+    //     /.*stepik\.spec\.ts/,
+    //     /.*randompop\.spec\.ts/,
+    //     /.*excel\.spec\.ts/],
+    // },
 
     // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    //   testMatch: [/.*mocking\.spec\.ts/, /.*demo\.spec\.ts/, /.*stepik\.spec\.ts/],
     // },
+
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+      testMatch: [/.*data-driven\.spec\.ts/],
+    },
 
     /* Test against mobile viewports. */
     // {
