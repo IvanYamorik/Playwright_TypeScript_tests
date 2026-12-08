@@ -1,3 +1,8 @@
+if (typeof globalThis.DOMMatrix === 'undefined') {
+  (globalThis as any).DOMMatrix = class DOMMatrix {
+    constructor() {}
+  };
+}
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -39,15 +44,17 @@ export default defineConfig({
     // Setup project
     { name: 'setup', testMatch: /.*auth\.spec\.ts/ },
 
-    // {
-    //   name: 'chromium',
-    //   use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/user.json' },
-    //   dependencies: ['setup'],
-    //   testMatch: [
-    //     /.*stepik\.spec\.ts/,
-    //     /.*randompop\.spec\.ts/,
-    //     /.*excel\.spec\.ts/],
-    // },
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/user.json' },
+      dependencies: ['setup'],
+      testMatch: [
+        /.*stepik\.spec\.ts/,
+        /.*randompop\.spec\.ts/,
+        /.*excel\.spec\.ts/,
+        /.*pdf\.spec\.ts/,
+      ],
+    },
 
     // {
     //   name: 'firefox',
